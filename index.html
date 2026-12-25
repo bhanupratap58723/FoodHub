@@ -142,3 +142,96 @@
   <h3>Recent Reviews</h3>
   <div id="reviewList"></div>
 </section>
+<script>
+const reviewForm = document.getElementById("reviewForm");
+const stars = document.querySelectorAll("[data-star]");
+const reviewList = document.getElementById("reviewList");
+
+let selectedRating = 0;
+let reviews = JSON.parse(localStorage.getItem("foodReviews") || "[]");
+
+// Star Rating
+stars.forEach(star => {
+  star.addEventListener("click", () => {
+    selectedRating = Number(star.dataset.star);
+
+    stars.forEach(item => {
+      item.classList.toggle(
+        "active",
+        Number(item.dataset.star) <= selectedRating
+      );
+    });
+  });
+});
+
+// Show Reviews
+function showReviews() {
+  reviewList.innerHTML = "";
+
+  reviews.forEach(review => {
+    const card = document.createElement("div");
+    card.className = "review-card";
+
+    const name = document.createElement("h4");
+    name.textContent = review.name;
+
+    const food = document.createElement("p");
+    food.textContent = "Food: " + review.food;
+
+    const rating = document.createElement("p");
+    rating.textContent = "Rating: " + "★".repeat(review.rating);
+
+    const message = document.createElement("p");
+    message.textContent = review.message;
+
+    card.append(name, food, rating, message);
+    reviewList.appendChild(card);
+  });
+
+  const total = reviews.length;
+
+  const average = total
+    ? reviews.reduce((sum, item) => sum + item.rating, 0) / total
+    : 0;
+
+  document.getElementById("averageRating").textContent =
+    average.toFixed(1) + " ★";
+
+  document.getElementById("totalReviews").textContent =
+    total + " Customer Reviews";
+}
+
+// Submit Review
+reviewForm.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("reviewName").value.trim();
+  const food = document.getElementById("reviewFood").value;
+  const message = document.getElementById("reviewText").value.trim();
+
+  if (selectedRating === 0) {
+    alert("Please select a star rating!");
+    return;
+  }
+
+  reviews.push({
+    name: name,
+    food: food,
+    rating: selectedRating,
+    message: message
+  });
+
+  localStorage.setItem("foodReviews", JSON.stringify(reviews));
+
+  reviewForm.reset();
+  selectedRating = 0;
+
+  stars.forEach(star => star.classList.remove("active"));
+
+  showReviews();
+
+  alert("Thank you! Your review has been submitted.");
+});
+
+showReviews();
+</script>
