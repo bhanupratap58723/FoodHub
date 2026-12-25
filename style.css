@@ -1,0 +1,65 @@
+.reviews-section {
+  padding: 60px 8%;
+  background: #191e18;
+  color: #f4f1e8;
+}
+
+.reviews-section h2 {
+  font-size: 35px;
+  margin: 15px 0;
+}
+
+.reviews-section h2 span {
+  color: #c8f36a;
+}
+
+.rating-summary {
+  background: #20271f;
+  padding: 20px;
+  border-radius: 15px;
+  margin: 25px 0;
+}
+
+.rating-summary h3 {
+  color: #c8f36a;
+  font-size: 35px;
+  margin: 0;
+}
+
+#reviewForm {
+  display: grid;
+  gap: 12px;
+  max-width: 500px;
+}
+
+#reviewForm input,
+#reviewForm select,
+#reviewForm textarea {
+  padding: 13px;
+  border-radius: 8px;
+  border: 1px solid #444;
+  background: #10130f;
+  color: white;
+}
+
+.rating-stars button {
+  font-size: 30px;
+  color: #777;
+  background: transparent;
+  border: none;
+}
+
+.rating-stars button.selected {
+  color: #f5c542;
+}
+
+.review-card {
+  padding: 18px;
+  margin-top: 12px;
+  background: #20271f;
+  border-radius: 12px;
+}
+
+.review-card .stars {
+  color: #f5c542;
+}
