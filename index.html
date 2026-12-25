@@ -1,0 +1,52 @@
+<section class="reviews-section" id="reviews">
+  <div class="eyebrow">CUSTOMER FEEDBACK</div>
+  <h2>What customers say<span>.</span></h2>
+
+  <div class="rating-summary">
+    <h3 id="averageRating">0.0 ★</h3>
+    <p id="totalReviews">No reviews yet</p>
+  </div>
+
+  <h3>Write a Review</h3>
+
+  <form id="reviewForm">
+    <label>Your Name</label>
+    <input type="text" id="reviewName"
+      placeholder="Enter your name" required>
+
+    <label>Food Item</label>
+    <select id="reviewFood" required>
+      <option value="">Select food</option>
+      <option>Desi Aloo Paratha</option>
+      <option>Masala Dosa</option>
+      <option>North Indian Thali</option>
+      <option>Paneer Butter Masala</option>
+      <option>Classic Veg Burger</option>
+      <option>Farmhouse Pizza</option>
+      <option>Chocolate Brownie</option>
+      <option>Gulab Jamun</option>
+      <option>Mango Lassi</option>
+    </select>
+
+    <label>Your Rating</label>
+    <div class="rating-stars" id="ratingStars">
+      <button type="button" data-star="1">★</button>
+      <button type="button" data-star="2">★</button>
+      <button type="button" data-star="3">★</button>
+      <button type="button" data-star="4">★</button>
+      <button type="button" data-star="5">★</button>
+    </div>
+
+    <label>Your Review</label>
+    <textarea id="reviewText"
+      placeholder="Share your food experience..."
+      required></textarea>
+
+    <button class="primary-button" type="submit">
+      Submit Review ★
+    </button>
+  </form>
+
+  <h3>Recent Reviews</h3>
+  <div id="reviewList"></div>
+</section>
